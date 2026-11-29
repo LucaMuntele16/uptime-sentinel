@@ -21,7 +21,7 @@ def lambda_handler(event, context):
     results = check_all(config["sites"], threshold_ms=THRESHOLD_MS)
 
     # persist results only if a dynamodb endpoint is configured
-    if os.environ.get("DYNAMODB_ENDPOINT"):
+    if os.environ.get("STORE_RESULTS", "false").lower() == "true":
         for result in results:
             put_result(result)
 

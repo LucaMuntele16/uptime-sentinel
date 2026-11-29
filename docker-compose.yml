@@ -15,5 +15,6 @@ services:
       AWS_ACCESS_KEY_ID: local
       AWS_SECRET_ACCESS_KEY: local
       AWS_DEFAULT_REGION: eu-central-1
+      STORE_RESULTS: "true"
     depends_on:
       - dynamodb-local
