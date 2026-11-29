@@ -39,15 +39,15 @@ module "registry" {
   tags            = local.tags
 }
 
-module "checker" {
-  source        = "../../modules/checker"
+module "checker" { # reuse the checker module; the table ARN comes from the storage module
+  source        = "../../modules/checker" # so terraform creates the table first and the policy after it
   function_name = "${local.project}-${local.env}-checker"
   table_arn     = module.storage.table_arn
   tags          = local.tags
 }
 
 output "role_arn" {
-  value = module.checker.role_arn
+  value = module.checker.role_arn # re-export the role ARN so we can see it after "terraform apply".
 }
 
 output "table_name" {
