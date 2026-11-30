@@ -18,3 +18,39 @@ variable "tags" {
     type = map(string)
     default = {}
 }
+
+variable "image_uri"{
+    type = string
+    description = "ECR image with tag (repo:tag)"
+}
+
+variable table_name {
+    type = string
+    description = "DynamoDB table name"
+}
+
+variable timeout_s{
+    type = number
+    default = 30
+}
+
+variable memory_mb{
+    type = number
+    default = 256
+}
+
+variable threshold_ms {
+    type = number
+    description = "Threshold for which a site is declared DEGRADED"
+    default = 1500
+}
+
+variable schedule_expression {
+    type = string
+    default = "rate(5 minutes)"
+}
+
+variable "schedule_enabled" {
+    type = bool
+    default = true
+}

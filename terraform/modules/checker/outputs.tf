@@ -9,3 +9,11 @@ output "role_name" {
 output "log_group_name" { # handy when reading logs with the AWS CLI.
   value = aws_cloudwatch_log_group.lambda.name
 }
+
+output "function_name" { #name of the deployed function
+  value = aws_lambda_function.checker.function_name
+}
+
+output "function_arn"{
+  value = aws_lambda_function.checker.arn
+}
