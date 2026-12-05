@@ -24,3 +24,4 @@ backend.hcl
 Thumbs.db
 .vscode/
 .idea/out.json
+out.json
