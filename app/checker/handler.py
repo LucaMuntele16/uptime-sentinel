@@ -19,8 +19,9 @@ def lambda_handler(event, context):
 
     # run health checks for all configured sites
     results = check_all(config["sites"], threshold_ms=THRESHOLD_MS)
+    print("checked", len(results))
 
-    # persist results only if a dynamodb endpoint is configured
+    # persist results only if store_results = true
     if os.environ.get("STORE_RESULTS", "false").lower() == "true":
         for result in results:
             put_result(result)

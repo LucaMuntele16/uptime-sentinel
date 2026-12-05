@@ -14,6 +14,10 @@ output "function_name" { #name of the deployed function
   value = aws_lambda_function.checker.function_name
 }
 
+output "schedule_expression" {
+  value = aws_cloudwatch_event_rule.schedule.schedule_expression
+}
+
 output "function_arn"{
   value = aws_lambda_function.checker.arn
 }

@@ -23,4 +23,5 @@ backend.hcl
 .DS_Store
 Thumbs.db
 .vscode/
-.idea/
+.idea/out.json
+out.json
