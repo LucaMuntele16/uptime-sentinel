@@ -7,3 +7,5 @@ sites:
     url: https://google.invalid
   - name: site-rotaract
     url: https://www.rotaractcismigiu.ro/ 
+  - name: site-task
+    url: https://nu-exista-site-ul-asta.example
