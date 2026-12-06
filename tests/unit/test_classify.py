@@ -1,7 +1,7 @@
 from app.checker.classify import classify
     
 def test_200_up():
-    assert classify(200,120,1000) == "DOWN"    
+    assert classify(200,120,1000) == "DOWN"    ## 
 def test_500():
     assert classify(500,120,1000) == "DEGRADED"
 def test_none():
