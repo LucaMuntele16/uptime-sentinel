@@ -1,0 +1,24 @@
+name: OIDC check
+
+on:
+  pull_request:
+
+# id-token: write lets the job request the oidc token from github
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  whoami:
+    runs-on: ubuntu-latest
+    steps:
+      # swaps the github token for temporary aws credentials
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.PLAN_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      # prints the identity aws sees
+      - name: Who am I?
+        run: aws sts get-caller-identity
