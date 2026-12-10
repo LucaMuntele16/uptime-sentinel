@@ -1,0 +1,72 @@
+name: Terraform plan
+
+on:
+  pull_request:
+
+# id-token: lets the job ask github for the oidc token
+# pull-requests: lets the job comment on the pr
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform/envs/dev
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.16.6"
+          terraform_wrapper: false
+
+      # cheapest check first, fails fast
+      - name: Format check
+        run: terraform fmt -check -recursive ../..
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.PLAN_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      # key, region and lock are in backend.tf; only the bucket comes from outside
+      - name: Init
+        run: terraform init -input=false -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
+
+      - name: Validate
+        run: terraform validate -no-color        
+      # plan needs image_tag; use the one already deployed so the plan only shows real changes
+      - name: Find deployed image tag
+        id: tag
+        run: |
+          IMAGE=$(aws lambda get-function \
+            --function-name "${{ vars.CHECKER_FUNCTION_NAME }}" \
+            --query 'Code.ImageUri' --output text)
+          echo "value=${IMAGE##*:}" >> "$GITHUB_OUTPUT"
+
+      - name: Plan
+        run: |
+          set -o pipefail
+          terraform plan -input=false -no-color \
+            -var="image_tag=${{ steps.tag.outputs.value }}" | tee plan.txt        
+            
+      # post the plan on the pr, even when an earlier step failed, so the error is visible
+      - name: Comment plan on PR
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f plan.txt ] || echo "plan did not run, see the failed step above" > plan.txt
+          {
+            echo "### Terraform plan"
+            echo
+            sed 's/^/    /' plan.txt | head -c 60000
+          } > comment.md
+          gh pr comment ${{ github.event.pull_request.number }} --body-file comment.md            
