@@ -18,6 +18,6 @@ output "schedule_expression" {
   value = aws_cloudwatch_event_rule.schedule.schedule_expression
 }
 
-output "function_arn"{
+output "function_arn" {
   value = aws_lambda_function.checker.arn
 }
