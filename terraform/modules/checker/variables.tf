@@ -11,7 +11,7 @@ variable "table_arn" { # the role will be allowed to write only to this one tabl
 variable "log_retention_days" { # logs cost money, so we do not keep them forever.
   type        = number
   description = "Number of days we retain the logs"
-  default     = 7
+  default     = 14
 }
 
 variable "tags" {
