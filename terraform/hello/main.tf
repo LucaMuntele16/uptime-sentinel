@@ -20,8 +20,8 @@ resource "aws_s3_bucket" "hello" {
   tags = {
     Project     = "uptime-sentinel"
     Environment = "dev"
-    Owner = "luca"
-    ManagedBy = "terraform"
+    Owner       = "luca"
+    ManagedBy   = "terraform"
   }
 }
 
@@ -29,6 +29,6 @@ output "bucket_name" {
   value = aws_s3_bucket.hello.bucket
 }
 
-output "ARN"{
-    value = aws_s3_bucket.hello.arn
+output "ARN" {
+  value = aws_s3_bucket.hello.arn
 }

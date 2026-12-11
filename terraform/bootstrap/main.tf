@@ -7,9 +7,9 @@ terraform {
     }
   }
   backend "s3" {
-    key = "bootstrap/terrafor.tfstate"
-    region = "eu-central-1"
-    encrypt = true
+    key          = "bootstrap/terrafor.tfstate"
+    region       = "eu-central-1"
+    encrypt      = true
     use_lockfile = true
   }
 }
@@ -63,6 +63,6 @@ output "state_bucket_name" {
   value = aws_s3_bucket.state.bucket
 }
 
-output "ARN"{
-    value = aws_s3_bucket.state.arn
+output "ARN" {
+  value = aws_s3_bucket.state.arn
 }
