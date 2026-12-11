@@ -1,11 +1,9 @@
 sites:
-  - name: site-test-ok
-    url: https://portal.tutorialsdojo.com/courses/aws-certified-cloud-practitioner-practice-exams/
-  - name: site-test-eroare
-    url: https://httpbin.org/status/500
-  - name: site-invalid
-    url: https://google.invalid
   - name: site-rotaract
-    url: https://www.rotaractcismigiu.ro/ 
-  - name: site-task
-    url: https://nu-exista-site-ul-asta.example
+    url: https://www.rotaractcismigiu.ro/
+  - name: soutpark-website
+    url: https://www.southparkstudios.com/
+  - name: juniors.ro-website
+    url: https://juniors.ro/jobs
+  - name: samp
+    url: https://www.rpg.b-zone.ro/
