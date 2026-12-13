@@ -14,6 +14,7 @@ THRESHOLD_MS = float(os.environ.get("THRESHOLD_MS", "1000"))
 
 def lambda_handler(event, context):
     # load the list of target websites from the yaml config
+    print("checker started")
     with open(CONFIG_PATH) as f:
         config = yaml.safe_load(f)
 
