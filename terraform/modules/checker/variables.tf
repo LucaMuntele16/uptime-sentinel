@@ -52,5 +52,5 @@ variable "schedule_expression" {
 
 variable "schedule_enabled" {
   type    = bool
-  default = false
+  default = true
 }

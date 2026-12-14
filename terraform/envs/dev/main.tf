@@ -48,6 +48,15 @@ module "checker" {                        # reuse the checker module; the table 
   table_name    = module.storage.table_name
 }
 
+# alarms + sns topic that watch the checker lambda
+module "alerting" {
+  source        = "../../modules/alerting"
+  name          = "${local.project}-${local.env}"
+  function_name = module.checker.function_name
+  alert_email   = var.alert_email
+  tags          = local.tags
+}
+
 output "role_arn" {
   value = module.checker.role_arn # re-export the role ARN so we can see it after "terraform apply".
 }
