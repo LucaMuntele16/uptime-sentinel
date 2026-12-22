@@ -12,6 +12,8 @@ flowchart LR
   L -->|HTTP GET| S[Monitored websites]
   L -->|results + TTL| D[(DynamoDB)]
   ECR[(ECR)] -.->|image| L
+  L -.->|metrics| CW[CloudWatch alarms]
+  CW --> SNS[SNS topic] --> M[Email]
 ```
 
 ## CI/CD
@@ -45,6 +47,7 @@ flowchart LR
 - **Infrastructure as code**: Terraform modules, remote state in S3 with encryption and state locking.
 - **Reproducible deploys**: the image tag equals the commit, so the code running in AWS can always be traced back to a commit.
 - **Containerized Lambda**: the same image runs locally and in AWS.
+- **Monitoring and alerting**: CloudWatch alarms on Lambda errors and on missing invocations (this catches a stopped schedule, which produces no errors at all), with notifications through SNS email. The alert address is injected from a GitHub secret and never stored in the repo.
 
 ## Features
 
@@ -125,8 +128,3 @@ docker run --rm -p 9000:8080 \
   -e AWS_DEFAULT_REGION=eu-central-1 \
   checker:local
 ```
-
-## Roadmap
-
-- Alerting: SNS notifications and CloudWatch alarms when the checker fails or a site goes DOWN.
-- Re-enable the scheduled run (EventBridge) once alerting is in place.
